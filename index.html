@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1092,6 +1093,264 @@
             /* No accent border */
         }
 
+        /* Kanban Board Styles */
+        .kanban-board {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            min-height: 500px;
+        }
+
+        .kanban-column {
+            flex: 0 0 280px;
+            min-width: 280px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 280px);
+        }
+
+        .kanban-column-header {
+            padding: 12px 16px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .kanban-column-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .kanban-column-count {
+            background: var(--gray-200);
+            color: var(--gray-600);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .kanban-column-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kanban-card {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 12px;
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .kanban-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .kanban-card-id {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .kanban-card-title {
+            font-size: 13px;
+            color: var(--gray-900);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .kanban-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .kanban-card-assignee {
+            font-size: 11px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kanban-card-age {
+            font-size: 11px;
+            color: var(--gray-400);
+        }
+
+        .kanban-card-age.stale {
+            color: var(--error);
+            font-weight: 500;
+        }
+
+        /* Parent/Grandparent links on Kanban cards */
+        .kanban-card-parents {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .kanban-card-parent-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 4px;
+            background: var(--gray-50);
+            transition: background 0.15s ease;
+        }
+
+        .kanban-card-parent-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .kanban-card-parent-link .type-badge {
+            font-size: 9px;
+            padding: 1px 5px;
+            flex-shrink: 0;
+        }
+
+        .kanban-card-parent-link .parent-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px;
+        }
+
+        .kanban-card-parent-link .parent-id {
+            font-weight: 600;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* Board Toolbar */
+        .board-toolbar {
+            margin-bottom: 12px;
+        }
+
+        .board-toolbar .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .board-toolbar .filters-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin: 0;
+        }
+
+        /* Column Visibility Toggles */
+        .board-column-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 16px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .board-column-toggles label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+
+        .board-column-toggles label:hover {
+            background: var(--gray-200);
+        }
+
+        .board-column-toggles input[type="checkbox"] {
+            accent-color: var(--primary);
+        }
+
+        .board-column-toggles .toggle-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .board-column-toggles button {
+            font-size: 11px;
+            padding: 4px 8px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .board-column-toggles button:hover {
+            background: var(--gray-100);
+        }
+
+        .board-filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .board-summary {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .board-summary-item {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .board-summary-item strong {
+            color: var(--gray-900);
+        }
+
+
         .top-performer-badge {
             background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
             color: white;
@@ -1281,6 +1540,13 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            cursor: pointer;
+            border-bottom: 1px dashed transparent;
+            transition: border-color 0.15s ease;
+        }
+
+        .sprint-name:hover {
+            border-bottom-color: var(--primary);
         }
 
         .completion-bar {
@@ -2306,6 +2572,82 @@
             margin-bottom: 4px;
         }
 
+        #sprintTooltip {
+            position: fixed;
+            background: var(--gray-900);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            z-index: 10000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            max-width: 280px;
+        }
+
+        #sprintTooltip.visible {
+            opacity: 1;
+        }
+
+        #sprintTooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--gray-900);
+        }
+
+        .sprint-tooltip-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .sprint-tooltip-dates {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .sprint-tooltip-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sprint-tooltip-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sprint-tooltip-stat-label {
+            color: rgba(255,255,255,0.5);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .sprint-tooltip-stat-value {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .sprint-tooltip-stat-value.positive {
+            color: var(--primary);
+        }
+
+        #sprintTooltip.below::after {
+            top: auto;
+            bottom: 100%;
+            border-top-color: transparent;
+            border-bottom-color: var(--gray-900);
+        }
+
         .epic-state-tooltip-row:last-child {
             margin-bottom: 0;
         }
@@ -3039,7 +3381,7 @@
         <div class="upload-section" id="uploadSection">
             <input type="file" id="csvFile" accept=".csv">
             <button class="upload-btn" onclick="document.getElementById('csvFile').click()">
-                Upload CSV File
+                📁 Upload CSV File
             </button>
             <p>Select your team's tickets CSV file to populate the dashboard</p>
         </div>
@@ -3051,6 +3393,7 @@
                     <button class="tab" onclick="switchTab('team')">Team</button>
                     <button class="tab" onclick="switchTab('sprints')">Sprints</button>
                     <button class="tab" onclick="switchTab('epics')">Epics</button>
+                    <button class="tab" onclick="switchTab('board')">Board</button>
                     <button class="tab" onclick="switchTab('tickets')">Tickets</button>
                 </div>
                 <button class="change-file-btn" onclick="resetDashboard()">Change File</button>
@@ -3102,7 +3445,7 @@
                         <div class="chart-body" id="throughputChart"></div>
                     </div>
                     <div class="chart-card">
-                        <h3>Top Tags<span class="info-tooltip">?<span class="tooltip-content"><strong>Top Tags</strong><div class="tooltip-section"><div class="tooltip-label">What it shows</div>Most frequently used tags across all items.</div><div class="tooltip-section"><div class="tooltip-label">What it indicates</div>Identifies common themes, initiatives, or issue types. Click any tag to filter tickets.</div><div class="tooltip-section"><div class="tooltip-label">Calculation</div>Parses semicolon-separated Tags field and counts occurrences. Shows top 10.</div></span></span></h3>
+                        <h3>🏷️ Top Tags<span class="info-tooltip">?<span class="tooltip-content"><strong>Top Tags</strong><div class="tooltip-section"><div class="tooltip-label">What it shows</div>Most frequently used tags across all items.</div><div class="tooltip-section"><div class="tooltip-label">What it indicates</div>Identifies common themes, initiatives, or issue types. Click any tag to filter tickets.</div><div class="tooltip-section"><div class="tooltip-label">Calculation</div>Parses semicolon-separated Tags field and counts occurrences. Shows top 10.</div></span></span></h3>
                         <p class="chart-subtitle">Click to filter by tag</p>
                         <div class="chart-body" id="tagsChart"></div>
                     </div>
@@ -3184,6 +3527,14 @@
                 <div class="epics-container" id="epicsContainer"></div>
             </div>
 
+            <!-- Board Tab -->
+            <div id="boardTab" class="tab-content">
+                <div class="board-toolbar" id="boardToolbar"></div>
+                <div class="board-column-toggles" id="boardColumnToggles"></div>
+                <div class="board-summary" id="boardSummary"></div>
+                <div class="kanban-board" id="kanbanBoard"></div>
+            </div>
+
             <!-- Tickets Tab -->
             <div id="ticketsTab" class="tab-content">
                 <div class="filters-section">
@@ -3199,7 +3550,7 @@
                         </label>
                         <div class="staleness-days">
                             <span>Stale after</span>
-                            <input type="number" id="staleDays" value="14" min="1" max="365" onchange="applyFilters(); renderOverview(); renderTeamView(); renderEpicsView();">
+                            <input type="number" id="staleDays" value="14" min="1" max="365" onchange="applyFilters(); renderOverview(); renderTeamView(); renderEpicsView(); renderBoardView();">
                             <span>days</span>
                         </div>
                     </div>
@@ -3240,6 +3591,7 @@
 
     <!-- Progress Bar Tooltip -->
     <div id="epicProgressTooltip"></div>
+    <div id="sprintTooltip"></div>
 
     <script>
         let allData = [];
@@ -3258,6 +3610,18 @@
 
         const displayColumns = ['ID', 'Work Item Type', 'Title', 'Assigned To', 'State', 'Last Changed'];
         const filterColumns = ['State', 'Work Item Type', 'Assigned To', 'Area Path', 'Iteration Path', 'Tags', 'Category', 'Type'];
+
+        // Board tab state
+        let boardFilterSelections = {};
+        const boardFilterColumns = ['Iteration Path', 'Assigned To', 'Work Item Type', 'State', 'Tags'];
+        let hiddenBoardColumns = new Set();
+        const boardColumnOrder = [
+            'New', 'Open', 'To Do',
+            'Active', 'In Progress',
+            'Blocked', 'On Hold',
+            'Closed', 'Done', 'Resolved', 'Completed',
+            'Removed'
+        ];
 
         // Sprint dates lookup (Sprint number -> {start, end})
         const sprintDates = {
@@ -3365,6 +3729,97 @@
             return num ? sprintDates[num] : null;
         }
 
+        // Format date as "6 Jan 2025"
+        function formatSprintDate(dateStr) {
+            if (!dateStr) return '';
+            const date = new Date(dateStr + 'T00:00:00');
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        // Format sprint date range as "6 Jan – 19 Jan 2025" or "28 Dec 2024 – 10 Jan 2025"
+        function formatSprintDateRange(sprintName) {
+            const dates = getSprintDates(sprintName);
+            if (!dates) return '';
+            
+            const start = new Date(dates.start + 'T00:00:00');
+            const end = new Date(dates.end + 'T00:00:00');
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            
+            // If same month and year, use compact format: "6 – 19 Jan 2025"
+            if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
+                return `${start.getDate()} – ${end.getDate()} ${months[end.getMonth()]} ${end.getFullYear()}`;
+            }
+            // If same year but different month: "28 Dec – 10 Jan 2025"
+            if (start.getFullYear() === end.getFullYear()) {
+                return `${start.getDate()} ${months[start.getMonth()]} – ${end.getDate()} ${months[end.getMonth()]} ${end.getFullYear()}`;
+            }
+            // Different years: "28 Dec 2024 – 10 Jan 2025"
+            return `${start.getDate()} ${months[start.getMonth()]} ${start.getFullYear()} – ${end.getDate()} ${months[end.getMonth()]} ${end.getFullYear()}`;
+        }
+
+        // Show sprint tooltip
+        function showSprintTooltip(event, element) {
+            const tooltip = document.getElementById('sprintTooltip');
+            const data = JSON.parse(element.dataset.sprintInfo);
+            
+            const completionRate = data.total > 0 ? Math.round((data.completed / data.total) * 100) : 0;
+            
+            let html = `
+                <div class="sprint-tooltip-title">${escapeHtml(data.name)}</div>
+                ${data.dateRange ? `<div class="sprint-tooltip-dates">${data.dateRange}</div>` : ''}
+                <div class="sprint-tooltip-stats">
+                    <div class="sprint-tooltip-stat">
+                        <span class="sprint-tooltip-stat-label">Completed</span>
+                        <span class="sprint-tooltip-stat-value positive">${data.completed}</span>
+                    </div>
+                    <div class="sprint-tooltip-stat">
+                        <span class="sprint-tooltip-stat-label">Total</span>
+                        <span class="sprint-tooltip-stat-value">${data.total}</span>
+                    </div>
+                    <div class="sprint-tooltip-stat">
+                        <span class="sprint-tooltip-stat-label">Completion</span>
+                        <span class="sprint-tooltip-stat-value">${completionRate}%</span>
+                    </div>
+                    ${data.stale !== undefined ? `
+                    <div class="sprint-tooltip-stat">
+                        <span class="sprint-tooltip-stat-label">Stale</span>
+                        <span class="sprint-tooltip-stat-value">${data.stale}</span>
+                    </div>` : ''}
+                </div>
+            `;
+            
+            tooltip.innerHTML = html;
+            
+            const rect = element.getBoundingClientRect();
+            
+            // Position above the element, centered
+            let left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2);
+            let top = rect.top - tooltip.offsetHeight - 10;
+            
+            // Keep within viewport
+            if (left < 5) left = 5;
+            if (left + tooltip.offsetWidth > window.innerWidth - 5) {
+                left = window.innerWidth - tooltip.offsetWidth - 5;
+            }
+            if (top < 5) {
+                // Show below if not enough room above
+                top = rect.bottom + 10;
+                tooltip.classList.add('below');
+            } else {
+                tooltip.classList.remove('below');
+            }
+            
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = top + 'px';
+            tooltip.classList.add('visible');
+        }
+
+        function hideSprintTooltip() {
+            const tooltip = document.getElementById('sprintTooltip');
+            tooltip.classList.remove('visible');
+        }
+
         document.getElementById('csvFile').addEventListener('change', handleFileUpload);
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.multi-select')) closeAllDropdowns();
@@ -3434,6 +3889,7 @@
             renderTeamView();
             renderSprintView();
             renderEpicsView();
+            renderBoardView();
             renderTable();
         }
 
@@ -4102,7 +4558,7 @@
                 </div>
 
                 <div class="insight-card">
-                    <h3>Bug Breakdown</h3>
+                    <h3>🐛 Bug Breakdown</h3>
                     ${bugTypes.length ? `
                         <div class="bug-summary">Total: ${totalBugs} bugs</div>
                         <ul class="insight-list">${bugTypes.map(([type, count]) => {
@@ -4116,7 +4572,7 @@
 
                 ${openBlockers.length ? `
                 <div class="insight-card blocker-card">
-                    <h3>Open Blockers</h3>
+                    <h3>🚫 Open Blockers</h3>
                     <ul class="insight-list">${openBlockers.slice(0, 8).map(r => {
                         const typeField = r['Type'] || '';
                         const isInternal = typeField.toLowerCase().includes('internal');
@@ -4144,20 +4600,20 @@
                 </div>` : ''}
 
                 <div class="insight-card">
-                    <h3>Unassigned by Type</h3>
+                    <h3>❓ Unassigned by Type</h3>
                     ${unassignedTypes.length ? `<ul class="insight-list">${unassignedTypes.map(([type, count]) => {
                         const escapedType = escapeHtml(type).replace(/'/g, "\\'");
                         return `<li onclick="navigateToFilteredTickets('Work Item Type', '${escapedType}')" title="Click to view ${escapeHtml(type)} tickets"><span class="item-info"><span class="type-badge ${getTypeBadgeClass(type)}">${escapeHtml(type)}</span></span><span class="item-value warning">${count}</span></li>`;
                     }).join('')}</ul>` : '<div class="insight-empty">No unassigned items</div>'}
                 </div>
 
-                ${categories.length ? `<div class="insight-card"><h3>Items by Category</h3><ul class="insight-list">${categories.map(([cat, count]) => {
+                ${categories.length ? `<div class="insight-card"><h3>🏷️ Items by Category</h3><ul class="insight-list">${categories.map(([cat, count]) => {
                     const escapedCat = escapeHtml(cat).replace(/'/g, "\\'");
                     return `<li onclick="navigateToFilteredTickets('Category', '${escapedCat}')" title="Click to view ${escapeHtml(cat)} tickets"><span class="item-info"><span class="item-title">${escapeHtml(cat)}</span></span><span class="item-value">${count}</span></li>`;
                 }).join('')}</ul></div>` : ''}
 
                 <div class="insight-card">
-                    <h3>Zero Comments (Open)</h3>
+                    <h3>🔇 Zero Comments (Open)</h3>
                     ${zeroCommentItems.length ? `<ul class="insight-list">${zeroCommentItems.map(r => `<li onclick="showModalForTicket('${r['ID']}')"><span class="item-info"><span class="item-id">#${escapeHtml(r['ID'])}</span><span class="item-title">${escapeHtml(r['Title'])}</span></span><span class="item-value warning">${r._ageInDays || 0}d old</span></li>`).join('')}</ul>` : '<div class="insight-empty">All open items have comments</div>'}
                 </div>
             `;
@@ -4620,10 +5076,20 @@
                 const scopeClass = data.scopeChange > 5 ? 'danger' : data.scopeChange > 2 ? 'warning' : 'muted';
                 const scopeMetric = `<span class="sprint-metric"><span class="metric-icon"></span><span class="metric-value ${scopeClass}">${data.scopeChange}</span></span>`;
                 
+                // Sprint tooltip data
+                const dateRange = formatSprintDateRange(name);
+                const sprintTooltipData = JSON.stringify({
+                    name: name,
+                    dateRange: dateRange,
+                    completed: data.completed,
+                    total: data.total,
+                    stale: data.stale
+                }).replace(/'/g, '&#39;');
+                
                 return `
-                    <tr class="sprint-row ${isCurrent ? 'current-sprint' : ''}" onclick="navigateToFilteredTickets('Iteration Path', '${escapedFullPath}')" title="Click to view tickets in ${escapeHtml(name)}">
+                    <tr class="sprint-row ${isCurrent ? 'current-sprint' : ''}" onclick="navigateToFilteredTickets('Iteration Path', '${escapedFullPath}')">
                         <td>
-                            <span class="sprint-name" title="${escapeHtml(data.fullPath)}">${escapeHtml(name)}</span>
+                            <span class="sprint-name" data-sprint-info='${sprintTooltipData}' onmouseenter="showSprintTooltip(event, this)" onmouseleave="hideSprintTooltip()">${escapeHtml(name)}</span>
                             ${isCurrent ? '<span class="current-badge">Current</span>' : ''}
                         </td>
                         <td>${data.total}${velocityIndicator}</td>
@@ -4683,9 +5149,16 @@
                     const isCurrent = name === currentSprintForChart;
                     const shortName = name.replace(/sprint\s*/i, 'S').replace(/iteration\s*/i, 'I');
                     const escapedFullPath = escapeHtml(data.fullPath).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    const dateRange = formatSprintDateRange(name);
+                    const tooltipData = JSON.stringify({
+                        name: name,
+                        dateRange: dateRange,
+                        completed: data.completed,
+                        total: data.total
+                    }).replace(/'/g, '&#39;');
                     
                     return `
-                        <div class="velocity-bar-group" onclick="navigateToFilteredTickets('Iteration Path', '${escapedFullPath}')" title="${escapeHtml(name)}: ${data.completed} completed / ${data.total} total">
+                        <div class="velocity-bar-group" onclick="navigateToFilteredTickets('Iteration Path', '${escapedFullPath}')" data-sprint-info='${tooltipData}' onmouseenter="showSprintTooltip(event, this)" onmouseleave="hideSprintTooltip()">
                             <div class="velocity-bar-wrapper">
                                 <div class="velocity-bar ${isCurrent ? 'current' : ''}" style="height: ${Math.max(barHeight, 4)}px;">
                                     <span class="velocity-bar-value">${data.completed}</span>
@@ -4942,7 +5415,7 @@
                     metaItems.push(`<span class="epic-meta-item warning">${stats.stale} stale</span>`);
                 }
                 if (stats.blocked > 0) {
-                    metaItems.push(`<span class="epic-meta-item danger">${stats.blocked} blocked</span>`);
+                    metaItems.push(`<span class="epic-meta-item danger">🚫 ${stats.blocked} blocked</span>`);
                 }
                 
                 // Type breakdown
@@ -5796,6 +6269,456 @@
             tooltip.classList.add('visible');
         }
 
+        // =====================
+        // BOARD TAB
+        // =====================
+        function renderBoardView() {
+            buildBoardFilters();
+            buildColumnToggles();
+            renderKanbanBoard();
+        }
+
+        function buildColumnToggles() {
+            const container = document.getElementById('boardColumnToggles');
+
+            // Get unique states from current data
+            const existingColumns = [...new Set(allData.map(r => r['State']).filter(v => v))];
+
+            // Sort by defined order
+            const sortedColumns = boardColumnOrder.filter(col => existingColumns.includes(col));
+            existingColumns.forEach(col => {
+                if (!sortedColumns.includes(col)) sortedColumns.push(col);
+            });
+
+            if (sortedColumns.length === 0) {
+                container.innerHTML = '<span style="font-size: 12px; color: var(--gray-500);">No State data available in CSV</span>';
+                return;
+            }
+
+            container.innerHTML = `
+                <span style="font-size: 11px; color: var(--gray-500); margin-right: 8px; font-weight: 500;">Show states:</span>
+                ${sortedColumns.map(col => `
+                    <label>
+                        <input type="checkbox"
+                               ${!hiddenBoardColumns.has(col) ? 'checked' : ''}
+                               onchange="toggleBoardColumn('${escapeHtml(col).replace(/'/g, "\\'")}', this.checked)">
+                        ${escapeHtml(col)}
+                    </label>
+                `).join('')}
+                <div class="toggle-actions">
+                    <button onclick="showAllBoardColumns()">Show All</button>
+                    <button onclick="hideCompletedColumns()">Hide Completed</button>
+                </div>
+            `;
+        }
+
+        function toggleBoardColumn(colName, show) {
+            if (show) {
+                hiddenBoardColumns.delete(colName);
+            } else {
+                hiddenBoardColumns.add(colName);
+            }
+            renderKanbanBoard();
+        }
+
+        function showAllBoardColumns() {
+            hiddenBoardColumns.clear();
+            buildColumnToggles();
+            renderKanbanBoard();
+        }
+
+        function hideCompletedColumns() {
+            ['Closed', 'Done', 'Resolved', 'Completed', 'Removed'].forEach(col => hiddenBoardColumns.add(col));
+            buildColumnToggles();
+            renderKanbanBoard();
+        }
+
+        function buildBoardFilters() {
+            const toolbar = document.getElementById('boardToolbar');
+
+            // Initialize selections
+            boardFilterColumns.forEach(col => {
+                if (!boardFilterSelections[col]) boardFilterSelections[col] = [];
+            });
+
+            let filtersHtml = '<div class="filters-header"><h3>Filters</h3><button class="clear-filters-btn" onclick="clearBoardFilters()">Clear Filters</button></div>';
+            filtersHtml += '<div class="board-filters-grid">';
+
+            // Search box
+            filtersHtml += `<div class="filter-group search-box"><label>Search</label><input type="text" id="boardSearchInput" placeholder="Search..." oninput="applyBoardFilters()"></div>`;
+
+            // Epic filter
+            const epics = allData.filter(row => row['Work Item Type'] === 'Epic');
+            if (epics.length > 0) {
+                const { itemsById, childrenMap } = buildHierarchy();
+                const epicData = epics.map(epic => {
+                    const descendants = getDescendants(epic['ID'], childrenMap, itemsById);
+                    return {
+                        id: epic['ID'],
+                        title: epic['Title'] || 'Untitled',
+                        count: descendants.length + 1
+                    };
+                }).sort((a, b) => b.count - a.count);
+
+                const epicFilterId = 'board_filter_Epic';
+                const epicOptionsHtml = epicData.map(e => {
+                    const truncatedTitle = e.title.length > 30 ? e.title.substring(0, 30) + '...' : e.title;
+                    const displayText = `#${e.id} - ${escapeHtml(truncatedTitle)} (${e.count})`;
+                    return `<label class="multi-select-option" data-value="${e.id}"><input type="checkbox" data-column="Epic" onchange="handleBoardEpicCheckboxChange(this)"><span>${displayText}</span></label>`;
+                }).join('');
+
+                filtersHtml += `<div class="filter-group"><label>Epic</label><div class="multi-select" id="${epicFilterId}"><div class="multi-select-trigger" onclick="toggleDropdown('${epicFilterId}')"><span class="trigger-text"><span class="placeholder">All</span></span><span class="arrow">▼</span></div><div class="multi-select-dropdown"><div class="multi-select-search"><input type="text" placeholder="Search epics..." oninput="filterDropdownOptions('${epicFilterId}', this.value)"></div><div class="multi-select-options">${epicOptionsHtml}</div><div class="multi-select-actions"><button onclick="selectAllBoardEpics('${epicFilterId}')">Select All</button><button onclick="clearBoardEpicSelection('${epicFilterId}')">Clear</button></div></div></div></div>`;
+            }
+
+            // Standard column filters
+            boardFilterColumns.forEach(col => {
+                if (columns.includes(col)) {
+                    let values;
+                    let displayLabel = col;
+
+                    if (col === 'Tags') {
+                        const allTags = new Set();
+                        allData.forEach(row => {
+                            const tags = row[col] || '';
+                            if (tags) {
+                                tags.split(';').forEach(tag => {
+                                    const trimmed = tag.trim();
+                                    if (trimmed) allTags.add(trimmed);
+                                });
+                            }
+                        });
+                        values = [...allTags].sort();
+                    } else if (col === 'Iteration Path') {
+                        displayLabel = 'Sprint';
+                        values = [...new Set(allData.map(row => row[col]).filter(v => v))];
+                        values.sort((a, b) => {
+                            const numA = parseInt(a.match(/\d+$/)?.[0]) || parseInt(a.match(/\d+/)?.[0]) || 0;
+                            const numB = parseInt(b.match(/\d+$/)?.[0]) || parseInt(b.match(/\d+/)?.[0]) || 0;
+                            return numB - numA;
+                        });
+                    } else {
+                        values = [...new Set(allData.map(row => row[col]).filter(v => v))].sort();
+                    }
+
+                    if (values.length > 0 && values.length < 150) {
+                        const filterId = `board_filter_${col.replace(/\s+/g, '_')}`;
+                        let optionsHtml = values.map(v => {
+                            const escapedForHtml = escapeHtml(v);
+                            let displayText;
+                            if (col === 'Assigned To') {
+                                displayText = escapeHtml(extractName(v));
+                            } else if (col === 'Iteration Path') {
+                                const parts = v.split('\\');
+                                displayText = escapeHtml(parts[parts.length - 1] || v);
+                            } else {
+                                displayText = escapedForHtml;
+                            }
+                            return `<label class="multi-select-option" data-value="${escapedForHtml}"><input type="checkbox" data-column="${col}" onchange="handleBoardCheckboxChange(this)"><span>${displayText}</span></label>`;
+                        }).join('');
+
+                        filtersHtml += `<div class="filter-group"><label>${displayLabel}</label><div class="multi-select" id="${filterId}"><div class="multi-select-trigger" onclick="toggleDropdown('${filterId}')"><span class="trigger-text"><span class="placeholder">All</span></span><span class="arrow">▼</span></div><div class="multi-select-dropdown"><div class="multi-select-search"><input type="text" placeholder="Search..." oninput="filterDropdownOptions('${filterId}', this.value)"></div><div class="multi-select-options">${optionsHtml}</div><div class="multi-select-actions"><button onclick="selectAllBoard('${filterId}', '${col}')">Select All</button><button onclick="clearBoardSelection('${filterId}', '${col}')">Clear</button></div></div></div></div>`;
+                    }
+                }
+            });
+
+            filtersHtml += '</div>';
+            toolbar.innerHTML = filtersHtml;
+        }
+
+        function handleBoardCheckboxChange(checkbox) {
+            const column = checkbox.dataset.column;
+            const value = checkbox.closest('.multi-select-option').dataset.value;
+            const isChecked = checkbox.checked;
+
+            if (isChecked) {
+                if (!boardFilterSelections[column].includes(value)) boardFilterSelections[column].push(value);
+            } else {
+                boardFilterSelections[column] = boardFilterSelections[column].filter(v => v !== value);
+            }
+            updateBoardTriggerText(column);
+            applyBoardFilters();
+        }
+
+        function handleBoardEpicCheckboxChange(checkbox) {
+            const value = checkbox.closest('.multi-select-option').dataset.value;
+            const isChecked = checkbox.checked;
+
+            if (!boardFilterSelections['Epic']) boardFilterSelections['Epic'] = [];
+
+            if (isChecked) {
+                if (!boardFilterSelections['Epic'].includes(value)) boardFilterSelections['Epic'].push(value);
+            } else {
+                boardFilterSelections['Epic'] = boardFilterSelections['Epic'].filter(v => v !== value);
+            }
+            updateBoardEpicTriggerText();
+            applyBoardFilters();
+        }
+
+        function updateBoardTriggerText(column) {
+            const filterId = `board_filter_${column.replace(/\s+/g, '_')}`;
+            const trigger = document.querySelector(`#${filterId} .trigger-text`);
+            const triggerContainer = document.querySelector(`#${filterId} .multi-select-trigger`);
+            if (!trigger) return;
+            const count = boardFilterSelections[column]?.length || 0;
+            if (count === 0) {
+                trigger.innerHTML = '<span class="placeholder">All</span>';
+                if (triggerContainer) triggerContainer.classList.remove('has-selection');
+            } else if (count === 1) {
+                let displayValue = boardFilterSelections[column][0];
+                if (column === 'Assigned To') {
+                    displayValue = extractName(displayValue);
+                } else if (column === 'Iteration Path') {
+                    const parts = displayValue.split('\\');
+                    displayValue = parts[parts.length - 1] || displayValue;
+                }
+                trigger.innerHTML = `<span>${escapeHtml(displayValue)}</span>`;
+                if (triggerContainer) triggerContainer.classList.add('has-selection');
+            } else {
+                trigger.innerHTML = `<span class="selected-count">${count}</span><span>selected</span>`;
+                if (triggerContainer) triggerContainer.classList.add('has-selection');
+            }
+        }
+
+        function updateBoardEpicTriggerText() {
+            const filterId = 'board_filter_Epic';
+            const trigger = document.querySelector(`#${filterId} .trigger-text`);
+            const triggerContainer = document.querySelector(`#${filterId} .multi-select-trigger`);
+            if (!trigger) return;
+            const count = boardFilterSelections['Epic']?.length || 0;
+            if (count === 0) {
+                trigger.innerHTML = '<span class="placeholder">All</span>';
+                if (triggerContainer) triggerContainer.classList.remove('has-selection');
+            } else if (count === 1) {
+                trigger.innerHTML = `<span>Epic #${boardFilterSelections['Epic'][0]}</span>`;
+                if (triggerContainer) triggerContainer.classList.add('has-selection');
+            } else {
+                trigger.innerHTML = `<span class="selected-count">${count}</span><span>selected</span>`;
+                if (triggerContainer) triggerContainer.classList.add('has-selection');
+            }
+        }
+
+        function selectAllBoard(filterId, column) {
+            const options = document.querySelectorAll(`#${filterId} .multi-select-option`);
+            boardFilterSelections[column] = [];
+            options.forEach(opt => {
+                if (opt.style.display !== 'none') {
+                    const cb = opt.querySelector('input[type="checkbox"]');
+                    cb.checked = true;
+                    const value = opt.dataset.value;
+                    if (!boardFilterSelections[column].includes(value)) boardFilterSelections[column].push(value);
+                }
+            });
+            updateBoardTriggerText(column);
+            applyBoardFilters();
+        }
+
+        function clearBoardSelection(filterId, column) {
+            document.querySelectorAll(`#${filterId} .multi-select-option input[type="checkbox"]`).forEach(cb => cb.checked = false);
+            boardFilterSelections[column] = [];
+            updateBoardTriggerText(column);
+            applyBoardFilters();
+        }
+
+        function selectAllBoardEpics(filterId) {
+            const options = document.querySelectorAll(`#${filterId} .multi-select-option`);
+            boardFilterSelections['Epic'] = [];
+            options.forEach(opt => {
+                if (opt.style.display !== 'none') {
+                    const cb = opt.querySelector('input[type="checkbox"]');
+                    cb.checked = true;
+                    const value = opt.dataset.value;
+                    if (!boardFilterSelections['Epic'].includes(value)) boardFilterSelections['Epic'].push(value);
+                }
+            });
+            updateBoardEpicTriggerText();
+            applyBoardFilters();
+        }
+
+        function clearBoardEpicSelection(filterId) {
+            document.querySelectorAll(`#${filterId} .multi-select-option input[type="checkbox"]`).forEach(cb => cb.checked = false);
+            boardFilterSelections['Epic'] = [];
+            updateBoardEpicTriggerText();
+            applyBoardFilters();
+        }
+
+        function applyBoardFilters() {
+            renderKanbanBoard();
+        }
+
+        function clearBoardFilters() {
+            boardFilterColumns.forEach(col => boardFilterSelections[col] = []);
+            boardFilterSelections['Epic'] = [];
+            const searchInput = document.getElementById('boardSearchInput');
+            if (searchInput) searchInput.value = '';
+            renderBoardView();
+        }
+
+        function renderKanbanBoard() {
+            const container = document.getElementById('kanbanBoard');
+            const summaryContainer = document.getElementById('boardSummary');
+            const searchTerm = (document.getElementById('boardSearchInput')?.value || '').toLowerCase();
+            const staleDays = parseInt(document.getElementById('staleDays')?.value) || 14;
+
+            // Check if State exists in data
+            if (!columns.includes('State')) {
+                container.innerHTML = '<div class="chart-empty">State data not available in this CSV export.</div>';
+                summaryContainer.innerHTML = '';
+                return;
+            }
+
+            // Build hierarchy for epic filtering
+            const { itemsById, childrenMap } = buildHierarchy();
+
+            // Filter data based on board filters
+            let boardData = allData.filter(row => {
+                // Search filter
+                if (searchTerm && !Object.values(row).some(val => String(val).toLowerCase().includes(searchTerm))) return false;
+
+                // Epic filter
+                const epicSelections = boardFilterSelections['Epic'] || [];
+                if (epicSelections.length > 0) {
+                    // Get all items under selected epics
+                    const epicItemIds = new Set();
+                    epicSelections.forEach(epicId => {
+                        epicItemIds.add(epicId);
+                        const descendants = getDescendants(epicId, childrenMap, itemsById);
+                        descendants.forEach(d => epicItemIds.add(d['ID']));
+                    });
+                    if (!epicItemIds.has(row['ID'])) return false;
+                }
+
+                // Column filters (AND logic across columns, OR within column)
+                for (const col of boardFilterColumns) {
+                    const selections = boardFilterSelections[col];
+                    if (selections && selections.length > 0) {
+                        if (col === 'Tags') {
+                            const rowTags = (row[col] || '').split(';').map(t => t.trim());
+                            if (!selections.some(sel => rowTags.includes(sel))) return false;
+                        } else {
+                            if (!selections.includes(row[col])) return false;
+                        }
+                    }
+                }
+                return true;
+            });
+
+            // Group by State
+            const groups = {};
+            boardData.forEach(row => {
+                const state = row['State'] || 'Unknown';
+                if (!groups[state]) groups[state] = [];
+                groups[state].push(row);
+            });
+
+            // Sort columns by defined order, excluding hidden columns
+            const sortedColumns = boardColumnOrder
+                .filter(col => groups[col] && !hiddenBoardColumns.has(col));
+            // Add any columns not in order list (if not hidden)
+            Object.keys(groups).forEach(col => {
+                if (!sortedColumns.includes(col) && !hiddenBoardColumns.has(col)) sortedColumns.push(col);
+            });
+
+            // Render summary
+            const totalItems = boardData.length;
+            const openItems = boardData.filter(r => isOpen(r['State'])).length;
+            summaryContainer.innerHTML = `
+                <div class="board-summary-item"><strong>${totalItems}</strong> items</div>
+                <div class="board-summary-item"><strong>${openItems}</strong> open</div>
+                <div class="board-summary-item"><strong>${sortedColumns.length}</strong> columns visible</div>
+            `;
+
+            // Render columns
+            if (sortedColumns.length === 0) {
+                container.innerHTML = '<div class="chart-empty">No items to display. Try adjusting your filters or showing more columns.</div>';
+                return;
+            }
+
+            container.innerHTML = sortedColumns.map(colName => {
+                const items = groups[colName] || [];
+                const statusClass = getKanbanStatusClass(colName);
+
+                return `
+                    <div class="kanban-column" data-status="${statusClass}">
+                        <div class="kanban-column-header">
+                            <span class="kanban-column-title">${escapeHtml(colName)}</span>
+                            <span class="kanban-column-count">${items.length}</span>
+                        </div>
+                        <div class="kanban-column-body">
+                            ${items.map(row => renderKanbanCard(row, staleDays, itemsById)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderParentLinks(row, itemsById) {
+            const parentId = (row['Parent'] || '').trim();
+            if (!parentId || !itemsById[parentId]) return '';
+
+            const parent = itemsById[parentId];
+            const grandparentId = (parent['Parent'] || '').trim();
+            const grandparent = grandparentId ? itemsById[grandparentId] : null;
+
+            const truncateTitle = (title, maxLen = 25) => {
+                if (!title) return 'Untitled';
+                return title.length > maxLen ? title.substring(0, maxLen) + '...' : title;
+            };
+
+            let html = '<div class="kanban-card-parents">';
+
+            // Parent link
+            html += `
+                <div class="kanban-card-parent-link" onclick="event.stopPropagation(); showModalForTicket('${parent['ID']}');" title="${escapeHtml(parent['Title'] || 'Untitled')}">
+                    <span class="type-badge type-${getTypeBadgeClass(parent['Work Item Type'])}">${escapeHtml(parent['Work Item Type'] || '')}</span>
+                    <span class="parent-title">${escapeHtml(truncateTitle(parent['Title']))}</span>
+                    <span class="parent-id">#${escapeHtml(parent['ID'])}</span>
+                </div>
+            `;
+
+            // Grandparent link (if exists)
+            if (grandparent) {
+                html += `
+                    <div class="kanban-card-parent-link" onclick="event.stopPropagation(); showModalForTicket('${grandparent['ID']}');" title="${escapeHtml(grandparent['Title'] || 'Untitled')}">
+                        <span class="type-badge type-${getTypeBadgeClass(grandparent['Work Item Type'])}">${escapeHtml(grandparent['Work Item Type'] || '')}</span>
+                        <span class="parent-title">${escapeHtml(truncateTitle(grandparent['Title']))}</span>
+                        <span class="parent-id">#${escapeHtml(grandparent['ID'])}</span>
+                    </div>
+                `;
+            }
+
+            html += '</div>';
+            return html;
+        }
+
+        function renderKanbanCard(row, staleDays, itemsById) {
+            const isStale = isOpen(row['State']) && row._daysAgo !== null && row._daysAgo >= staleDays;
+            const assignee = extractName(row['Assigned To']) || 'Unassigned';
+            const age = row._ageInDays !== null ? `${row._ageInDays}d` : '';
+
+            return `
+                <div class="kanban-card" onclick="showModalForTicket('${row['ID']}')">
+                    <div class="kanban-card-id">#${escapeHtml(row['ID'])}</div>
+                    <div class="kanban-card-title">${escapeHtml(row['Title'] || 'Untitled')}</div>
+                    <div class="kanban-card-meta">
+                        <span class="type-badge type-${getTypeBadgeClass(row['Work Item Type'])}">${escapeHtml(row['Work Item Type'] || '')}</span>
+                        <span class="kanban-card-assignee">${escapeHtml(assignee)}</span>
+                        ${age ? `<span class="kanban-card-age ${isStale ? 'stale' : ''}">${age}</span>` : ''}
+                    </div>
+                    ${renderParentLinks(row, itemsById)}
+                </div>
+            `;
+        }
+
+        function getKanbanStatusClass(stateName) {
+            const lower = stateName.toLowerCase();
+            if (lower === 'new' || lower === 'open' || lower === 'to do' || lower === 'todo') return 'new';
+            if (lower === 'active' || lower.includes('progress')) return 'in-progress';
+            if (lower === 'blocked' || lower === 'on hold') return 'blocked';
+            if (lower === 'closed' || lower === 'done' || lower === 'resolved' || lower === 'completed') return 'completed';
+            if (lower === 'removed') return 'removed';
+            return 'default';
+        }
+
         function hideProgressTooltip() {
             const tooltip = document.getElementById('epicProgressTooltip');
             tooltip.classList.remove('visible');
@@ -5814,6 +6737,7 @@
             document.getElementById('csvFile').value = '';
             allData = []; filteredData = []; columns = [];
             currentPage = 1; sortColumn = null; sortDirection = 'asc'; filterSelections = {};
+            boardFilterSelections = {}; hiddenBoardColumns = new Set();
         }
 
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeModal(); closeAllDropdowns(); } });
